@@ -1,0 +1,34 @@
+1. Total Revenue Per Product
+SELECT p.name,
+       SUM(s.quantity * p.price) AS total_revenue
+FROM Sales s
+JOIN Products p ON s.product_id = p.product_id
+GROUP BY p.name;
+
+
+2. Profit Calculation
+SELECT p.name,
+       SUM(s.quantity * (p.price - p.cost_price)) AS profit
+FROM Sales s
+JOIN Products p ON s.product_id = p.product_id
+GROUP BY p.name;
+
+3. Top Selling Product
+SELECT p.name, SUM(s.quantity) AS total_sold
+FROM Sales s
+JOIN Products p ON s.product_id = p.product_id
+GROUP BY p.name
+ORDER BY total_sold DESC;
+
+4. Low Stock Items
+SELECT name, stock
+FROM Products
+WHERE stock < 20;
+
+5. Sales Per Day
+SELECT sale_date,
+       SUM(quantity * price) AS revenue
+FROM Sales s
+JOIN Products p ON s.product_id = p.product_id
+GROUP BY sale_date
+ORDER BY sale_date;
